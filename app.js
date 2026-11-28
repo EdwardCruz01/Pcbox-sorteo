@@ -30,6 +30,9 @@ const prizeMotoImage = asset("premio-moto-pulsar-n125.png");
 const prizeLaptopImage = asset("premio-laptop-lenovo.png");
 const prizeTvImage = asset("premio-tv-lg-65.png");
 const prizeCashImage = asset("premio-fajos-300-soles.png");
+const winnerPhotos = Array.from({ length: 11 }, (_, index) =>
+  asset(`ganadores/entrega-${String(index + 1).padStart(2, "0")}.webp`),
+);
 
 const SUPABASE_URL =
   runtimeEnv.VITE_SUPABASE_URL ||
@@ -394,7 +397,7 @@ function renderApp() {
 
       <section class="section compact border" id="participantes"><div class="container"><div class="section-heading"><div><h2>Consulta tu inscripción</h2><p>Ingresa tu DNI o carnet de extranjería para ver el estado de tu comprobante y tus tickets.</p></div></div><form class="actions participant-search" id="participant-form"><label class="form-label">Tipo de documento<select class="field" name="documentType"><option value="DNI">DNI</option><option value="CE">Carnet de extranjería</option></select></label><label class="form-label"><span id="participant-document-label">Número de DNI</span><input class="field" name="dni" inputmode="numeric" minlength="8" maxlength="8" pattern="[0-9]{8}" placeholder="Tu DNI" required /></label><button class="button" type="submit">Buscar</button></form><div id="participant-results" aria-live="polite"></div></div></section>
 
-      <section class="section compact" id="ganadores"><div class="container"><div class="section-heading"><div><h2>Ganadores</h2><p>Resultados publicados de nuestros eventos realizados.</p></div></div><div id="winner-results"></div></div></section>
+      <section class="section compact" id="ganadores"><div class="container"><div class="section-heading"><div><h2>Ganadores</h2><p>Resultados publicados de nuestros eventos realizados.</p></div></div><div id="winner-results"></div><div class="winner-gallery-section"><h3>Momentos de entrega</h3><p>Compartimos algunas entregas de premios de nuestros eventos.</p><div class="winner-gallery">${winnerPhotos.map((photo, index) => `<a class="winner-gallery-item" href="${photo}" target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografía ${index + 1} de entrega de premios"><img src="${photo}" alt="Entrega de premios, fotografía ${index + 1}" loading="lazy" decoding="async" /></a>`).join("")}</div></div></div></section>
     </main>
 
     <footer class="site-footer"><div class="container footer-inner"><div class="footer-copy"><img class="brand-logo footer-logo" src="${logoImage}" alt="Pa salado mi causa" /><span>Pa salado mi causa: eventos verificados y atención cercana para nuestros clientes.</span></div><nav class="footer-nav"><a href="#sorteos" data-nav>Eventos activos</a><a href="#participantes" data-nav>Consultar mi inscripción</a><a href="#ganadores" data-nav>Ganadores</a><span>Pagos únicamente por Yape</span></nav></div><div class="copyright">© ${new Date().getFullYear()} Pa salado mi causa. Todos los derechos reservados.</div></footer>
