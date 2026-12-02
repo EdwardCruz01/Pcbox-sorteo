@@ -5,9 +5,9 @@ import {
 } from "./supabase/functions/_shared/registration-identity.ts";
 import { TERMS_AND_CONDITIONS_HTML } from "./terms.js";
 import { seasonalConfig } from "./seasonal/config.js";
-import { mountHalloweenDecor } from "./seasonal/halloween-decor.js";
+import { mountChristmasDecor } from "./seasonal/christmas-decor.js";
 import { mountPromoPopup } from "./seasonal/promo-popup.js";
-import "./seasonal/halloween.css";
+import "./seasonal/christmas.css";
 
 const runtimeEnv = import.meta.env || {};
 const siteBase =
@@ -1239,5 +1239,5 @@ async function loadData() {
 renderApp();
 enhancePublicLayout();
 loadData();
-mountHalloweenDecor({ config: seasonalConfig, asset });
+mountChristmasDecor({ config: seasonalConfig, asset });
 mountPromoPopup({ config: seasonalConfig, asset });

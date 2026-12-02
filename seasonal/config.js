@@ -1,8 +1,9 @@
 // Interruptores temporales. Cambia únicamente este archivo para desactivar la campaña.
 export const seasonalConfig = {
-  halloweenEnabled: true,
-  popupEnabled: false,
+  christmasEnabled: true,
+  popupEnabled: true,
   animationsEnabled: true,
+  snowDensity: { desktop: 30, mobile: 14, mediumDesktop: 4, mediumMobile: 2 },
   popupFrequency: "session", // "session" o "always"
-  flyerFile: "halloween/flyer-promocional.png",
+  flyerFile: "banner-tarjeta-primer-gran-sorteo.jpeg",
 };

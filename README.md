@@ -15,9 +15,9 @@ Abre `http://127.0.0.1:8080/`. El entrypoint es `index.html`, la interfaz está 
 
 El código anterior de TanStack/React se conserva dentro de `src/` como referencia, pero ya no es el entrypoint ni participa en el build de esta web vanilla.
 
-## Campaña temporal de Halloween
+## Campaña temporal de Navidad
 
-Los adornos y el popup están aislados en `seasonal/`. Ajusta `seasonal/config.js` para activar o desactivar la decoración (`halloweenEnabled`), el popup (`popupEnabled`) y las animaciones (`animationsEnabled`) por separado. `popupFrequency` acepta `"session"` (una vez por sesión) o `"always"` (en cada carga). Para cambiar el flyer, coloca la nueva imagen en `public/assets/` y actualiza `flyerFile` con la ruta relativa a esa carpeta. Los recursos actuales están en `public/assets/halloween/`.
+Los adornos y el popup están aislados en `seasonal/`. En `seasonal/config.js` puedes activar o desactivar la decoración (`christmasEnabled`), el popup (`popupEnabled`) y las animaciones (`animationsEnabled`) por separado. `snowDensity` controla la cantidad de copos pequeños y medianos para escritorio y móvil; `popupFrequency` acepta `"session"` o `"always"`. Para cambiar el flyer, coloca la nueva imagen en `public/assets/` y actualiza `flyerFile` con su ruta relativa a esa carpeta. Los adornos usan la imagen de referencia de `public/assets/christmas/`.
 
 ## Supabase
 

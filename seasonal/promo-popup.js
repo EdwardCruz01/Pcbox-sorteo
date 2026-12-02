@@ -1,4 +1,4 @@
-const SESSION_KEY = "pcbox-halloween-promo-seen-v1";
+const SESSION_KEY = "pcbox-christmas-promo-seen-v1";
 let seenWithoutStorage = false;
 
 function seenThisSession() {
@@ -25,16 +25,16 @@ export function mountPromoPopup({ config, asset }) {
   const previousFocus = document.activeElement;
   const previousBodyTabindex = document.body.getAttribute("tabindex");
   const overlay = document.createElement("div");
-  overlay.className = `halloween-promo${config.animationsEnabled ? "" : " halloween-static"}`;
+  overlay.className = `seasonal-promo${config.animationsEnabled ? "" : " seasonal-static"}`;
   overlay.innerHTML = `
-    <div class="halloween-promo-dialog" role="dialog" aria-modal="true" aria-label="Promoción de Halloween">
-      <button class="halloween-promo-close" type="button" aria-label="Cerrar promoción">×</button>
-      <img class="halloween-promo-flyer" alt="Flyer promocional del primer gran evento de Halloween" />
+    <div class="seasonal-promo-dialog" role="dialog" aria-modal="true" aria-label="Promoción del evento">
+      <button class="seasonal-promo-close" type="button" aria-label="Cerrar promoción">×</button>
+      <img class="seasonal-promo-flyer" alt="Información del evento de Pa salado mi causa" />
     </div>`;
-  const image = overlay.querySelector(".halloween-promo-flyer");
+  const image = overlay.querySelector(".seasonal-promo-flyer");
   image.src = asset(config.flyerFile);
 
-  const closeButton = overlay.querySelector(".halloween-promo-close");
+  const closeButton = overlay.querySelector(".seasonal-promo-close");
   let closed = false;
 
   function close() {
@@ -42,7 +42,7 @@ export function mountPromoPopup({ config, asset }) {
     closed = true;
     document.removeEventListener("keydown", onKeyDown, true);
     overlay.remove();
-    document.body.classList.remove("halloween-promo-open");
+    document.body.classList.remove("seasonal-promo-open");
     if (
       previousFocus instanceof HTMLElement &&
       previousFocus.isConnected &&
@@ -74,7 +74,7 @@ export function mountPromoPopup({ config, asset }) {
   closeButton.addEventListener("click", close);
   document.addEventListener("keydown", onKeyDown, true);
   document.body.append(overlay);
-  document.body.classList.add("halloween-promo-open");
+  document.body.classList.add("seasonal-promo-open");
   closeButton.focus({ preventScroll: true });
   if (config.popupFrequency === "session") markSeen();
 
